@@ -1,48 +1,26 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Syne } from 'next/font/google';
+import { Inter, Syne } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/app/components/ThemeProvider';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '500', '600'],
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const syne = Syne({ subsets: ['latin'], variable: '--font-syne' });
 
-const syne = Syne({
-  subsets: ['latin'],
-  variable: '--font-syne',
-  weight: ['400', '500', '600', '700'],
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-});
+const title = 'Akash Pathak | AI agent and platform engineering consultant';
+const description =
+  'I help engineering teams get AI agents into production: production reviews, evaluation setup and team workshops. India and remote.';
 
 export const metadata: Metadata = {
-  title: 'Akash Pathak — Infrastructure Engineer',
-  description: 'Infrastructure engineer building systems for AI workloads. Kubernetes, distributed systems, observability.',
-  keywords: ['infrastructure', 'kubernetes', 'distributed systems', 'backend', 'engineer', 'golang', 'python'],
-  openGraph: {
-    title: 'Akash Pathak — Infrastructure Engineer',
-    description: 'I build the infrastructure layer for AI workloads.',
-    type: 'website',
-  },
+  metadataBase: new URL('https://akashpathak.in'),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title, description, type: 'website', url: '/' },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${syne.variable} ${jetbrains.variable} font-sans antialiased`}>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <body className={`${inter.variable} ${syne.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

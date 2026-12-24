@@ -1,31 +1,16 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  darkMode: 'class',
+  content: ['./app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
-      fontFamily: {
-        sans: 'var(--font-inter)',
-        mono: 'var(--font-mono)',
-      },
+      fontFamily: { sans: ['var(--font-inter)', 'system-ui', 'sans-serif'] },
       colors: {
-        dark: {
-          bg: '#0f0f0f',
-          card: '#1a1a1a',
-          text: '#f5f1ed',
-          muted: '#a8a8a8',
-          accent: '#c89968',
-        },
-        light: {
-          bg: '#faf8f5',
-          card: '#ffffff',
-          text: '#1a1a1a',
-          muted: '#6b7280',
-          accent: '#a0714f',
-        },
+        page: 'var(--page)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
+        accent: 'var(--accent)',
       },
     },
   },
